@@ -17,7 +17,6 @@ const api = axios.create({
   timeout: 15000,
 });
 
-
 // Attach JWT before each request
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem("jwt_token");
@@ -26,7 +25,7 @@ api.interceptors.request.use((config) => {
 });
 
 /* --------------------------
-   Domain APIs
+   DOMAIN
 ---------------------------*/
 export const DomainAPI = {
   list: () => api.get("/domains"),
@@ -35,7 +34,7 @@ export const DomainAPI = {
 };
 
 /* --------------------------
-   Module → Lessons
+   MODULE → LESSONS
 ---------------------------*/
 export const LessonsAPI = {
   listByModule: (moduleId) => api.get(`/modules/${moduleId}/lessons`),
@@ -43,7 +42,7 @@ export const LessonsAPI = {
 };
 
 /* --------------------------
-   Learning Path (Subtopics)
+   SUBTOPICS (Learning Path)
 ---------------------------*/
 export const SubtopicAPI = {
   list: (domainId) => api.get(`/learn/${domainId}/subtopics`),
@@ -51,40 +50,47 @@ export const SubtopicAPI = {
 };
 
 /* --------------------------
-   Practice Questions
+   PRACTICE QUESTIONS
 ---------------------------*/
 export const PracticeAPI = {
-  list: (subtopicId) => api.get(`/learn/subtopics/${subtopicId}/practice`),
+  listBySubtopic: (subtopicId) =>
+    api.get(`/learn/subtopics/${subtopicId}/practice`),
 };
 
 /* --------------------------
-   Coding Questions + Code Runner
+   CODING QUESTIONS
 ---------------------------*/
 export const CodingAPI = {
-  list: (subtopicId) => api.get(`/learn/subtopics/${subtopicId}/coding`),
+  listBySubtopic: (subtopicId) =>
+    api.get(`/learn/subtopics/${subtopicId}/coding`),
+
   run: (body) => api.post("/code/submit", body),
 };
 
 /* --------------------------
-   Progress API
+   PROGRESS
 ---------------------------*/
 export const ProgressAPI = {
-  lessonCompleted: (userId, lessonId) =>
-    api.post("/progress", { userId, lessonId, status: "completed" }),
-
   userProgress: (userId) => api.get(`/progress/${userId}`),
+
+  markCompleted: (userId, lessonId) =>
+    api.post("/progress", {
+      userId,
+      lessonId,
+      status: "completed",
+    }),
 };
 
 /* --------------------------
-   Auth
+   AUTH
 ---------------------------*/
 export const AuthAPI = {
-  login: (body) => api.post("/auth/login", body),
-  register: (body) => api.post("/auth/register", body),
+  login: (data) => api.post("/auth/login", data),
+  register: (data) => api.post("/auth/register", data),
 };
 
 /* --------------------------
-   Users
+   USERS
 ---------------------------*/
 export const UserAPI = {
   get: (id) => api.get(`/users/${id}`),
